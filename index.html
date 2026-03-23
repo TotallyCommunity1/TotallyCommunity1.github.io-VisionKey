@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Whitelist Success</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #05070d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.card {
+  background: #0c1018;
+  padding: 30px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  background: #00ff88;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: black;
+  font-weight: bold;
+  box-shadow: 0 0 15px #00ff88, 0 0 30px #00ff88;
+}
+
+h2 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+}
+
+p {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.key-box {
+  background: #06080f;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: #ccc;
+  word-break: break-all;
+  margin: 10px 0;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #121826;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1a2233;
+}
+
+.timer {
+  font-size: 11px;
+  color: #888;
+  margin-top: 8px;
+}
+
+.footer {
+  font-size: 10px;
+  color: #555;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="icon">✔</div>
+
+  <h2>Session Key Generated</h2>
+  <p>Resets daily at 6:00 AM EST</p>
+
+  <div class="key-box" id="key">Generating...</div>
+
+  <button onclick="copyKey()">Copy</button>
+
+  <div class="timer" id="timer">Loading timer...</div>
+
+  <div class="footer">Terms • Support • Discord</div>
+</div>
+
+<script>
+// 🔑 YOUR KEYS
+const keys = [
+"FREE_a3f91c4b8e2d47f0b19c6e5a72d4f8c1",
+"FREE_f7b24d9e13ac4f0e8c52b1a6d3e9470f",
+"FREE_4c9e81b2f0da47c3a6f5d1e28b7c93fa",
+"FREE_91e4b7c2d3a84f1f5b0c2e9a7d4f36b8",
+"FREE_d8c1f4e7b29a4c0fb3e6a1d5c7f92e04",
+"FREE_0fa4c1e9b7d24e3c8f5a6b1d93e27c40",
+"FREE_b7e3c9a1f4d84e0c2a5f9d6b13e720cf",
+"FREE_3d1f8b4e92a74c0fb6e5c3a1d7f09e52",
+"FREE_e4b1c7d9f0a24e3b8c5d6a1f72e93b05",
+"FREE_5c8e1a3f7d9b42e0a6f3c1b4e9d27f60",
+"FREE_ae94c1d7f3b82e0c5a6d1f9b47e20c38",
+"FREE_6b1e9c4f3a7d82e0f5c2a1d9e4b07f53"
+];
+
+// 📅 EST time
+function getESTDate() {
+  return new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+}
+
+// 🔁 Daily key logic
+function getDailyKey() {
+  const now = getESTDate();
+  let base = new Date("2024-01-01T06:00:00");
+  let diffDays = Math.floor((now - base) / (1000 * 60 * 60 * 24));
+  return keys[Math.abs(diffDays) % keys.length];
+}
+
+// ⏱️ Timer
+function updateTimer() {
+  const now = getESTDate();
+
+  let next = new Date(now);
+  next.setHours(6, 0, 0, 0);
+
+  if (now >= next) {
+    next.setDate(next.getDate() + 1);
+  }
+
+  let diff = next - now;
+
+  let h = Math.floor(diff / 1000 / 60 / 60);
+  let m = Math.floor((diff / 1000 / 60) % 60);
+  let s = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("timer").innerText =
+    `Next key in ${h}h ${m}m ${s}s`;
+}
+
+// 📋 Copy
+function copyKey() {
+  const key = document.getElementById("key").innerText;
+  navigator.clipboard.writeText(key);
+
+  const btn = document.querySelector("button");
+  btn.innerText = "Copied!";
+
+  setTimeout(() => {
+    btn.innerText = "Copy";
+  }, 1500);
+}
+
+// 🚀 Init
+function init() {
+  setTimeout(() => {
+    document.getElementById("key").innerText = getDailyKey();
+  }, 1200);
+
+  updateTimer();
+  setInterval(updateTimer, 1000);
+}
+
+init();
+</script>
+
+</body>
+</html>
